@@ -1,0 +1,20 @@
+{
+  "name": "nook",
+  "version": "1.0.0",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": ["nook", "recommendation", "shopping", "prototype"],
+  "author": "",
+  "license": "ISC",
+  "description": "Minimal prototype for onboarding and recommendations system",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^17.2.2",
+    "express": "^5.1.0"
+  }
+}

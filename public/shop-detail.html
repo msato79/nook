@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>nook</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main>
+      <header class="page-header">
+        <nav class="main-nav">
+          <a href="/" class="nav-link">🏠 ホーム</a>
+          <a href="/shops.html" class="nav-link">👕 古着屋巡り</a>
+        </nav>
+        <div class="shop-header-info">
+          <h1 id="shop-owner-name">古着屋詳細</h1>
+          <p id="shop-created-date">読み込み中...</p>
+        </div>
+      </header>
+
+      <section id="shop-detail-container" class="shop-detail-container">
+        <div class="loading-shop">
+          <div class="loading-spinner"></div>
+          <p>古着屋を読み込み中...</p>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="/js/shop-detail.js"></script>
+  </body>
+</html>

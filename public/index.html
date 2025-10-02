@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>nook</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main>
+      <header class="page-header">
+        <h1><span class="nook-brand">nook</span><span class="subtitle">-あなただけの古着屋を作成</span></h1>
+        <nav class="main-nav">
+          <a href="/" class="nav-link active">🏠 ホーム</a>
+          <a href="/shops.html" class="nav-link">👕 古着屋巡り</a>
+        </nav>
+      </header>
+      <div class="site-description">
+        <p>こんにちは！nookへようこそ。</p>
+        <p>あなたの好みに合わせた古着屋を作ったり、他の人の古着屋を巡ってみたり。スタイルを選んで、あなたらしいファッションの世界を始めませんか？</p>
+        <p>きっとお気に入りの古着屋が見つかるはずです。</p>
+      </div>
+      <section id="onboarding">
+        <!-- Gender selection section -->
+        <div id="genderSection" class="gender-selection">
+          <h3>まずは性別を教えてください</h3>
+          <div class="gender-options">
+            <button class="gender-btn" data-gender="male">
+              <div class="gender-icon">👨</div>
+              <div class="gender-label">男性</div>
+            </button>
+            <button class="gender-btn" data-gender="female">
+              <div class="gender-icon">👩</div>
+              <div class="gender-label">女性</div>
+            </button>
+          </div>
+        </div>
+        
+        <div id="selectionSection" class="selection-container" style="display: none;">
+          <h3>お気に入りのスタイルを選んでください</h3>
+          <p class="style-selection-description">あなたの好みに合うスタイルを選んでください。複数選択可能です。</p>
+          <div class="selection-stats">
+            <span>選択済み: <span id="selectedCount">0</span>個</span>
+            <button id="generatePrefs" class="generate-btn" disabled>あなたの古着屋を作る</button>
+          </div>
+          <div id="styleGrid" class="style-grid">
+            <!-- Style cards will be dynamically added here -->
+          </div>
+        </div>
+        
+        <form id="firstTimeForm" style="display: none;">
+          <label>性別
+            <select name="gender">
+              <option value="male">male</option>
+              <option value="female">female</option>
+              <option value="unisex" selected>unisex</option>
+            </select>
+          </label>
+          <label>好みのスタイル（カンマ区切り）
+            <input type="text" name="styles" placeholder="minimal,street,vintage" />
+          </label>
+          <label>好きな色（カンマ区切り）
+            <input type="text" name="colors" placeholder="black,white" />
+          </label>
+          <label>予算感
+            <select name="budget">
+              <option value="low">low</option>
+              <option value="mid" selected>mid</option>
+              <option value="high">high</option>
+            </select>
+          </label>
+          <label>補足プロンプト
+            <input type="text" name="extraPrompt" placeholder="20代男性、カジュアル寄り" />
+          </label>
+          <div class="toolbar">
+            <button type="submit" id="firstTimeSubmit">初回嗜好を送信</button>
+            <div id="firstTimeSpinner" class="spinner" hidden></div>
+          </div>
+        </form>
+        
+      </section>
+
+              <section id="recommend" style="display: none;">
+                <h2>おすすめ</h2>
+                <div id="feed"></div>
+                <p id="empty" hidden>該当するおすすめが見つかりませんでした。</p>
+              </section>
+
+              <!-- ローディング表示 -->
+              <div id="loadingOverlay" class="loading-overlay" style="display: none;">
+                <div class="loading-content">
+                  <div class="loading-spinner"></div>
+                  <p class="loading-text">スタイルを読み込み中...</p>
+                </div>
+              </div>
+
+              <div id="vintageLoadingOverlay" class="loading-overlay" style="display: none;">
+                <div class="loading-content">
+                  <div class="loading-spinner"></div>
+                  <p class="loading-text">あなたの古着屋を準備中...</p>
+                </div>
+              </div>
+
+      <template id="itemCardTmpl">
+        <div class="card">
+          <img data-ref="image" alt="" />
+          <div class="meta">
+            <div class="title" data-ref="title"></div>
+            <div class="brand" data-ref="brand"></div>
+            <div class="price" data-ref="price"></div>
+            <a data-ref="link" target="_blank" rel="noreferrer">商品ページ</a>
+          </div>
+        </div>
+      </template>
+    </main>
+
+            <script src="/js/main.js" type="module"></script>
+  </body>
+</html>
